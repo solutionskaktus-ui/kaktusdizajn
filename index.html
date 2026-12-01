@@ -1355,28 +1355,7 @@ src="https://www.facebook.com/tr?id=1731027437892050&ev=PageView&noscript=1"
     intro();
   }
 
-  /* ---------- statistika: brojevi se jednom izbroje kad uđu u kadar ---------- */
-  var statsEl = document.querySelector('.stats');
-  if (statsEl && window.IntersectionObserver && !reduce){
-    var ioStats = new IntersectionObserver(function(en){
-      if (!en[0].isIntersecting) return;
-      ioStats.disconnect();
-      statsEl.querySelectorAll('.stat .n').forEach(function(el){
-        var m = el.textContent.match(/^([0-9]+(?:\.[0-9])?)(.*)$/);
-        if (!m) return;
-        var target = parseFloat(m[1]), suf = m[2], dec = m[1].indexOf('.') > -1;
-        var steps = 24, i = 0;
-        var iv = window.setInterval(function(){
-          i++;
-          var t = 1 - Math.pow(1 - i/steps, 3);   /* ease-out, brojevi uspore pred kraj */
-          var v = target * t;
-          el.textContent = (dec ? v.toFixed(1) : Math.round(v)) + suf;
-          if (i >= steps){ window.clearInterval(iv); el.textContent = m[1] + suf; }
-        }, 38);
-      });
-    }, { threshold: .4 });
-    ioStats.observe(statsEl);
-  }
+  /* statistika: brojevi se ne animiraju brojanjem, tekst ostaje tačan i za Google */
 
   /* ---------- parallax svetlosne zone: svetlo klizi sa skrolom ---------- */
   if (!reduce){
